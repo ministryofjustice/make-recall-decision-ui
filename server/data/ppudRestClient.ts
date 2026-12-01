@@ -1,5 +1,5 @@
 import RestClient from './restClient'
-import { PpudApiConfig, AgentConfig } from '../config'
+import { PpudApiConfig } from '../config'
 
 export default class PpudRestClient extends RestClient {
   ppudTimeout: {
@@ -7,12 +7,9 @@ export default class PpudRestClient extends RestClient {
     deadline: number
   }
 
-  protected ppudAgentConfig: AgentConfig
-
   constructor(name: string, ppudApiConfig: PpudApiConfig, token: string) {
-    super(name, ppudApiConfig, token)
+    super(name, { ...ppudApiConfig, agent: ppudApiConfig.ppudAgent }, token)
     this.ppudTimeout = ppudApiConfig.ppudTimeout
-    this.ppudAgentConfig = ppudApiConfig.ppudAgent
   }
 
   protected override timeoutConfig(): {
