@@ -60,6 +60,20 @@ describe('parseRecommendationUrl', () => {
     })
   })
 
+  it('allows returning to a field on the booking details page', () => {
+    const req = mockReq({
+      ...defaultRequest,
+      query: { fromPageId: 'check-booking-details', fromAnchor: 'edit-mappalevel' },
+    })
+    parseRecommendationUrl(req, res, next)
+    expect(res.locals.urlInfo).toEqual({
+      basePath: `/recommendations/${recommendationId}/`,
+      currentPageId,
+      fromPageId: 'check-booking-details',
+      fromAnchor: 'edit-mappalevel',
+    })
+  })
+
   it("doesn't include fromPageId if it is invalid", () => {
     const fromPageId = 'value'
     const req = mockReq({
