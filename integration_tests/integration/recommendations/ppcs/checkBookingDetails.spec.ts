@@ -99,13 +99,13 @@ context('Check Booking Details page', () => {
     it('returns to the edited field when continuing', () => {
       openMappaEdit()
       cy.get('input[name="mappaLevel"]').first().check()
-      cy.get('button[type="submit"]').click()
+      cy.get('button.govuk-button').click()
       checkReturnedToField()
     })
 
     it('returns to the edited field when going back after a validation error', () => {
       openMappaEdit()
-      cy.get('button[type="submit"]').click()
+      cy.get('button.govuk-button').click()
       cy.get('.govuk-error-summary').should('be.visible')
       cy.get('.govuk-back-link').click()
       checkReturnedToField()
