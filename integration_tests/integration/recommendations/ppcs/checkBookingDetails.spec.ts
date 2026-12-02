@@ -75,7 +75,7 @@ context('Check Booking Details page', () => {
     const openMappaEdit = () => {
       cy.get('#edit-mappalevel').scrollIntoView()
       cy.get('#edit-mappalevel').click({ scrollBehavior: false })
-      cy.location('pathname').should('end', '/edit-mappa-level')
+      cy.location('pathname').should('match', /\/edit-mappa-level$/)
     }
 
     const checkReturnedToField = () => {
