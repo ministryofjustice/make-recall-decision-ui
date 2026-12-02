@@ -52,6 +52,72 @@ context('Check Booking Details page', () => {
     setUpSessionForPpcs()
   })
 
+  describe('Returning from an edit', () => {
+    beforeEach(() => {
+      cy.viewport(1200, 600)
+      cy.task('getRecommendation', {
+        statusCode: 200,
+        response: {
+          ...baseRecommendation,
+          bookRecallToPpud: { ...baseRecommendation.bookRecallToPpud, mappaLevel: null },
+        },
+      })
+      cy.task('getStatuses', { statusCode: 200, response: [...defaultPPCSStatusResponse, acoSignedStatus] })
+      cy.task('getReferenceList', {
+        name: 'mappa-levels',
+        statusCode: 200,
+        response: { values: ['Level 1', 'Level 2'] },
+      })
+      cy.task('updateRecommendation', { statusCode: 200, response: baseRecommendation })
+      cy.visit(testPageUrl)
+    })
+
+    const openMappaEdit = () => {
+      cy.get('#edit-mappalevel').scrollIntoView()
+      cy.get('#edit-mappalevel').click({ scrollBehavior: false })
+      cy.location('pathname').should('end', '/edit-mappa-level')
+    }
+
+    const checkReturnedToField = () => {
+      cy.location('hash').should('eq', '#edit-mappalevel')
+      cy.window().its('scrollY').should('be.greaterThan', 0)
+      cy.get('#edit-mappalevel').should(link => {
+        const { top, bottom } = link[0].getBoundingClientRect()
+        expect(top).to.be.at.least(0)
+        expect(bottom).to.be.at.most(link[0].ownerDocument.defaultView.innerHeight)
+      })
+    }
+
+    it('sets a return anchor for every edit link', () => {
+      cy.get('#check-booking-details a[id^="edit-"]').each(link => {
+        const url = new URL(link.prop('href'))
+        expect(url.searchParams.get('fromPageId')).to.eq('check-booking-details')
+        expect(url.searchParams.get('fromAnchor')).to.eq(link.attr('id'))
+      })
+    })
+
+    it('returns to the edited field when continuing', () => {
+      openMappaEdit()
+      cy.get('input[name="mappaLevel"]').first().check()
+      cy.get('button[type="submit"]').click()
+      checkReturnedToField()
+    })
+
+    it('returns to the edited field when going back after a validation error', () => {
+      openMappaEdit()
+      cy.get('button[type="submit"]').click()
+      cy.get('.govuk-error-summary').should('be.visible')
+      cy.get('.govuk-back-link').click()
+      checkReturnedToField()
+    })
+
+    it('opens at the top when arriving without an edit return', () => {
+      openMappaEdit()
+      cy.visit(testPageUrl)
+      cy.window().its('scrollY').should('eq', 0)
+    })
+  })
+
   const checkSummaryListInAccordion = (summaryList: SummaryList) => {
     return (accordionSection: Cypress.Chainable<JQuery<HTMLElement>>) => testSummaryList(accordionSection, summaryList)
   }
