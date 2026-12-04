@@ -12,6 +12,7 @@ const isValidFromPage = (pageUrlSlug: unknown) => {
       'task-list-consider-recall',
       'spo-task-list-consider-recall',
       'rationale-check',
+      'check-booking-details',
     ].includes(pageUrlSlug as string)
   if (!valid) {
     logger.error(`isValidFromPage: invalid pageUrlSlug: ${pageUrlSlug}`)
