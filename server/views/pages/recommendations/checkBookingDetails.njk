@@ -2,9 +2,15 @@
 {% from "components/summary-list/macro.njk" import summaryList %}
 {% set editText = 'Edit' %}
 {% set editIdPrefix = 'edit-' %}
+{% set personalDetailsHeading = 'check-booking-details-heading-1' %}
+{% set custodyDetailsHeading = 'check-booking-details-heading-2' %}
+{% set prisonDetailsHeading = 'check-booking-details-heading-3' %}
+{% set recallInformationHeading = 'check-booking-details-heading-5' %}
+{% set probationDetailsHeading = 'check-booking-details-heading-6' %}
+{% set riskLevelsHeading = 'check-booking-details-heading-7' %}
 
 {% macro editUrl(pageUrlSlug, anchor) %}
-    {{- changeLinkUrl({ pageUrlSlug: pageUrlSlug, urlInfo: urlInfo, fromAnchor: editIdPrefix + anchor }) -}}
+    {{- changeLinkUrl({ pageUrlSlug: pageUrlSlug, urlInfo: urlInfo, fromAnchor: anchor }) -}}
 {% endmacro %}
 
 {% macro formatAddress(address) %}
@@ -117,12 +123,12 @@
                         id: "check-booking-personal-details-list",
                         rows: [
                             { key: 'NOMIS number', value: blankSafe(recommendation.personOnProbation.nomsNumber) },
-                            { key: "First name\(s\)", value: editedBadge(edited.firstNames) + blankSafe(recommendation.bookRecallToPpud.firstNames), actions: [{ id: editIdPrefix+'firstnames', text: editText, href: editUrl('edit-name', 'firstnames'), visuallyHidden: 'first names' }] },
-                            { key: 'Last name', value: editedBadge(edited.lastName) + blankSafe(recommendation.bookRecallToPpud.lastName), actions: [{ id: editIdPrefix+'lastname', text: editText, href: editUrl('edit-name', 'lastname'), visuallyHidden: 'last name' }] },
-                            { key: 'Gender', value: '<span id="gender"></span>' + blankSafe(recommendation.bookRecallToPpud.gender, true, 'You must enter a gender'), actions: [{ id: editIdPrefix+'gender', text: editText, href: editUrl('edit-gender', 'gender'), visuallyHidden: 'gender' }], error: errors.gender },
-                            { key: 'Ethnicity', value: '<span id="ethnicity"></span>' + blankSafe(recommendation.bookRecallToPpud.ethnicity, true, 'Enter an ethnicity'), actions: [{ id: editIdPrefix+'ethnicity', text: editText, href: editUrl('edit-ethnicity', 'ethnicity'), visuallyHidden: 'ethnicity' }], error: errors.ethnicity },
-                            { key: 'Date of birth', value: editedBadge(edited.dateOfBirth) + blankSafe(formatDateTimeFromIsoString({ isoDate: recommendation.bookRecallToPpud.dateOfBirth, dateOnly: true })), actions: [{ id: editIdPrefix+'dateofbirth', text: editText, href: editUrl('edit-date-of-birth', 'dateofbirth'), visuallyHidden: 'date of birth' }] },
-                            { key: 'CRO', value:  editedBadge(edited.cro) + blankSafe(recommendation.bookRecallToPpud.cro, true, 'You must enter a CRO'), actions: [{ id: editIdPrefix+'cro', text: editText, href: editUrl('edit-cro', 'cro') , visuallyHidden: 'CRO' }], error: errors.cro }
+                            { key: "First name\(s\)", value: editedBadge(edited.firstNames) + blankSafe(recommendation.bookRecallToPpud.firstNames), actions: [{ id: editIdPrefix+'firstnames', text: editText, href: editUrl('edit-name', personalDetailsHeading), visuallyHidden: 'first names' }] },
+                            { key: 'Last name', value: editedBadge(edited.lastName) + blankSafe(recommendation.bookRecallToPpud.lastName), actions: [{ id: editIdPrefix+'lastname', text: editText, href: editUrl('edit-name', personalDetailsHeading), visuallyHidden: 'last name' }] },
+                            { key: 'Gender', value: '<span id="gender"></span>' + blankSafe(recommendation.bookRecallToPpud.gender, true, 'You must enter a gender'), actions: [{ id: editIdPrefix+'gender', text: editText, href: editUrl('edit-gender', personalDetailsHeading), visuallyHidden: 'gender' }], error: errors.gender },
+                            { key: 'Ethnicity', value: '<span id="ethnicity"></span>' + blankSafe(recommendation.bookRecallToPpud.ethnicity, true, 'Enter an ethnicity'), actions: [{ id: editIdPrefix+'ethnicity', text: editText, href: editUrl('edit-ethnicity', personalDetailsHeading), visuallyHidden: 'ethnicity' }], error: errors.ethnicity },
+                            { key: 'Date of birth', value: editedBadge(edited.dateOfBirth) + blankSafe(formatDateTimeFromIsoString({ isoDate: recommendation.bookRecallToPpud.dateOfBirth, dateOnly: true })), actions: [{ id: editIdPrefix+'dateofbirth', text: editText, href: editUrl('edit-date-of-birth', personalDetailsHeading), visuallyHidden: 'date of birth' }] },
+                            { key: 'CRO', value:  editedBadge(edited.cro) + blankSafe(recommendation.bookRecallToPpud.cro, true, 'You must enter a CRO'), actions: [{ id: editIdPrefix+'cro', text: editText, href: editUrl('edit-cro', personalDetailsHeading) , visuallyHidden: 'CRO' }], error: errors.cro }
                         ]
                     })
                 }}
@@ -166,7 +172,7 @@
         {% if flags.ppcsIndeterminateJourney and recommendation.ppudOffender %}
             {% set determinateOrIndeterminateRow = determinateOrIndeterminateRow | merge({
                     value: '<span id="custodyGroup"></span>' + blankSafe(recommendation.bookRecallToPpud.custodyGroup, true, 'You must enter determinate or indeterminate'),
-                    actions: [{ id: editIdPrefix+'custodygroup', text: editText, href: editUrl('edit-custody-group', 'custodygroup'), visuallyHidden: 'custody group' }],
+                    actions: [{ id: editIdPrefix+'custodygroup', text: editText, href: editUrl('edit-custody-group', custodyDetailsHeading), visuallyHidden: 'custody group' }],
                     error: errors.custodyGroup
                 })
             %}
@@ -179,7 +185,7 @@
                         rows: [
                             { key: "Custody status", value: custodyStatusBlock },
                             determinateOrIndeterminateRow,
-                            { key: 'Current establishment', value: '<span id="currentEstablishment"></span>' + blankSafe(recommendation.bookRecallToPpud.currentEstablishment, true, 'Enter an establishment'), actions: [{ id: editIdPrefix+'currentestablishment', text: editText, href: editUrl('edit-current-establishment', 'currentestablishment'), visuallyHidden: 'current establishment' }], error: errors.currentEstablishment }
+                            { key: 'Current establishment', value: '<span id="currentEstablishment"></span>' + blankSafe(recommendation.bookRecallToPpud.currentEstablishment, true, 'Enter an establishment'), actions: [{ id: editIdPrefix+'currentestablishment', text: editText, href: editUrl('edit-current-establishment', custodyDetailsHeading), visuallyHidden: 'current establishment' }], error: errors.currentEstablishment }
                         ]
                     })
                 }}
@@ -191,14 +197,14 @@
 
         {% set prisonAndLicenceInformationRows = [
             { key: 'PNC', value: blankSafe(recommendation.personOnProbation.pncNumber) },
-            { key: 'Prison booking number', value: editedBadge(edited.prisonNumber) + blankSafe(recommendation.bookRecallToPpud.prisonNumber), actions: [{ id: editIdPrefix+'prisonbookingnumber', text: editText, href: editUrl('edit-prison-booking-number', 'prisonbookingnumber') , visuallyHidden: 'prison booking number' }], error: errors.prisonNumber },
+            { key: 'Prison booking number', value: editedBadge(edited.prisonNumber) + blankSafe(recommendation.bookRecallToPpud.prisonNumber), actions: [{ id: editIdPrefix+'prisonbookingnumber', text: editText, href: editUrl('edit-prison-booking-number', prisonDetailsHeading) , visuallyHidden: 'prison booking number' }], error: errors.prisonNumber },
             { key: 'Release date', value: blankSafe(formatDateTimeFromIsoString({ isoDate: recommendation.prisonOffender.releaseDate, dateOnly: true })) },
-            { key: 'Releasing prison', value: '<span id="releasingPrison"></span>' + blankSafe(recommendation.bookRecallToPpud.releasingPrison, true, 'Enter a releasing prison'), actions: [{ id: editIdPrefix+'releasingprison', text: editText, href: editUrl('edit-releasing-prison', 'releasingprison') , visuallyHidden: 'releasing prison' }], error: errors.releasingPrison }
+            { key: 'Releasing prison', value: '<span id="releasingPrison"></span>' + blankSafe(recommendation.bookRecallToPpud.releasingPrison, true, 'Enter a releasing prison'), actions: [{ id: editIdPrefix+'releasingprison', text: editText, href: editUrl('edit-releasing-prison', prisonDetailsHeading) , visuallyHidden: 'releasing prison' }], error: errors.releasingPrison }
         ]%}
 
         {% if recommendation.bookRecallToPpud.custodyGroup == "Determinate" %}
             {% set prisonAndLicenceInformationRows = (prisonAndLicenceInformationRows.push(
-                { key: 'Legislation released under', value: '<span id="legislationReleasedUnder"></span>' + blankSafe(recommendation.bookRecallToPpud.legislationReleasedUnder, true, 'Enter legislation released under'), actions: [{ id: editIdPrefix+'legislationreleasedunder', text: editText, href: editUrl('edit-legislation-released-under', 'legislationreleasedunder'), visuallyHidden: 'legislation released under' }], error: errors.legislationReleasedUnder }
+                { key: 'Legislation released under', value: '<span id="legislationReleasedUnder"></span>' + blankSafe(recommendation.bookRecallToPpud.legislationReleasedUnder, true, 'Enter legislation released under'), actions: [{ id: editIdPrefix+'legislationreleasedunder', text: editText, href: editUrl('edit-legislation-released-under', prisonDetailsHeading), visuallyHidden: 'legislation released under' }], error: errors.legislationReleasedUnder }
             ), prisonAndLicenceInformationRows) %}
         {% endif %}
 
@@ -253,7 +259,7 @@
                     summaryList({
                         id: "check-booking-recall-information-list",
                         rows: [
-                            { key: 'Recall received date and time', value: '<span id="receivedDateTime"></span>' + blankSafe(formatDateTimeFromIsoString({ isoDate: recommendation.bookRecallToPpud.receivedDateTime }), true, 'You must enter a date and time'), actions: [{ id: editIdPrefix+'receivedDateTime', text: editText, href: editUrl('edit-recall-received-date-and-time', 'receivedDateTime'), visuallyHidden: 'recall received date and time' }], error: errors.receivedDateTime },
+                            { key: 'Recall received date and time', value: '<span id="receivedDateTime"></span>' + blankSafe(formatDateTimeFromIsoString({ isoDate: recommendation.bookRecallToPpud.receivedDateTime }), true, 'You must enter a date and time'), actions: [{ id: editIdPrefix+'receivedDateTime', text: editText, href: editUrl('edit-recall-received-date-and-time', recallInformationHeading), visuallyHidden: 'recall received date and time' }], error: errors.receivedDateTime },
                             { key: 'Recall decision date and time', value: formatDateTimeFromIsoString({ isoDate: recommendation.decisionDateTime }) }
                         ]
                     })
@@ -269,11 +275,11 @@
                     summaryList({
                         id: "check-booking-probation-details-list",
                         rows: [
-                            { key: 'Probation area', value: '<span id="probationArea"></span>' + blankSafe(recommendation.bookRecallToPpud.probationArea, true, 'Enter a probation area'), actions: [{ id: editIdPrefix+'probationarea', text: editText, href: editUrl('edit-probation-area', 'probationarea'), visuallyHidden: 'probation area' }], error: errors.probationArea },
+                            { key: 'Probation area', value: '<span id="probationArea"></span>' + blankSafe(recommendation.bookRecallToPpud.probationArea, true, 'Enter a probation area'), actions: [{ id: editIdPrefix+'probationarea', text: editText, href: editUrl('edit-probation-area', probationDetailsHeading), visuallyHidden: 'probation area' }], error: errors.probationArea },
                             { key: 'Probation practitioner', value: blankSafe(practitioner.name) },
                             { key: 'Probation practitioner email', value: blankSafe(practitioner.email) },
                             { key: 'Probation practitioner phone number', value: blankSafe(practitioner.telephone) },
-                            { key: 'Local police force', value: '<span id="policeForce"></span>' + blankSafe(recommendation.bookRecallToPpud.policeForce, true, 'Enter a local police force'), actions: [{ id: editIdPrefix+'policecontact', text: editText, href: editUrl('edit-police-contact', 'policecontact'), visuallyHidden: 'local police contact' }], error: errors.policeForce },
+                            { key: 'Local police force', value: '<span id="policeForce"></span>' + blankSafe(recommendation.bookRecallToPpud.policeForce, true, 'Enter a local police force'), actions: [{ id: editIdPrefix+'policecontact', text: editText, href: editUrl('edit-police-contact', probationDetailsHeading), visuallyHidden: 'local police contact' }], error: errors.policeForce },
                             { key: 'Senior manager (ACO)', value: acoSigned.createdByUserFullName },
                             { key: 'Senior manager (ACO) email', value: acoSigned.emailAddress }
                         ]
@@ -290,7 +296,7 @@
                     summaryList({
                         id: "check-booking-risk-levels-list",
                         rows: [
-                            { key: 'MAPPA level', value: '<span id="mappaLevel"></span>' + blankSafe(recommendation.bookRecallToPpud.mappaLevel,true, 'Enter a MAPPA level'), actions: [{ id: editIdPrefix+'mappalevel', text: editText, href: editUrl('edit-mappa-level', 'mappalevel'), visuallyHidden: 'MAPPA level' }], error: errors.mappaLevel },
+                            { key: 'MAPPA level', value: '<span id="mappaLevel"></span>' + blankSafe(recommendation.bookRecallToPpud.mappaLevel,true, 'Enter a MAPPA level'), actions: [{ id: editIdPrefix+'mappalevel', text: editText, href: editUrl('edit-mappa-level', riskLevelsHeading), visuallyHidden: 'MAPPA level' }], error: errors.mappaLevel },
                             { key: 'Current risk of serious harm', value: currentHighestRosh }
                         ],
                         borderTop: true

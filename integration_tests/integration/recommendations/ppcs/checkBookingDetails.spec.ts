@@ -78,37 +78,43 @@ context('Check Booking Details page', () => {
       cy.location('pathname').should('match', /\/edit-mappa-level$/)
     }
 
-    const checkReturnedToField = () => {
-      cy.location('hash').should('eq', '#edit-mappalevel')
+    const checkReturnedToSection = () => {
+      cy.location('hash').should('eq', '#check-booking-details-heading-7')
       cy.window().its('scrollY').should('be.greaterThan', 0)
-      cy.get('#edit-mappalevel').should(link => {
-        const { top, bottom } = link[0].getBoundingClientRect()
+      cy.get('#check-booking-details-heading-7').should(heading => {
+        expect(heading.text()).to.contain('Risk levels')
+        const { top, bottom } = heading[0].getBoundingClientRect()
         expect(top).to.be.at.least(0)
-        expect(bottom).to.be.at.most(link[0].ownerDocument.defaultView.innerHeight)
+        expect(bottom).to.be.at.most(heading[0].ownerDocument.defaultView.innerHeight)
       })
     }
 
-    it('sets a return anchor for every edit link', () => {
+    it('sets the section heading as the return anchor for every edit link', () => {
       cy.get('#check-booking-details a[id^="edit-"]').each(link => {
         const url = new URL(link.prop('href'))
+        const headingId = link
+          .closest('.govuk-accordion__section')
+          .find('.govuk-accordion__section-heading [id]')
+          .attr('id')
         expect(url.searchParams.get('fromPageId')).to.eq('check-booking-details')
-        expect(url.searchParams.get('fromAnchor')).to.eq(link.attr('id'))
+        expect(headingId).to.match(/^check-booking-details-heading-\d+$/)
+        expect(url.searchParams.get('fromAnchor')).to.eq(headingId)
       })
     })
 
-    it('returns to the edited field when continuing', () => {
+    it('returns to the section heading when continuing', () => {
       openMappaEdit()
       cy.get('input[name="mappaLevel"]').first().check()
       cy.get('button.govuk-button').click()
-      checkReturnedToField()
+      checkReturnedToSection()
     })
 
-    it('returns to the edited field when going back after a validation error', () => {
+    it('returns to the section heading when going back after a validation error', () => {
       openMappaEdit()
       cy.get('button.govuk-button').click()
       cy.get('.govuk-error-summary').should('be.visible')
       cy.get('.govuk-back-link').click()
-      checkReturnedToField()
+      checkReturnedToSection()
     })
 
     it('opens at the top when arriving without an edit return', () => {
