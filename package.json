@@ -165,6 +165,7 @@
     "xml2js": "^0.6.0"
   },
   "overrides": {
+    "tar": "8.0.2",
     "@opentelemetry/core": "2.11.0",
     "csurf": {
       "cookie": "0.7.2"
