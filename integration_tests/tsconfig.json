@@ -1,12 +1,12 @@
 {
+  "extends": "@tsconfig/node24/tsconfig.json",
   "compilerOptions": {
-    "target": "es5",
     "noEmit": true,
-    "lib": ["es5", "dom", "es2015.promise"],
-    "types": ["cypress", "cypress-axe"],
+    "lib": ["es2024", "dom"],
+    "types": ["node", "cypress", "cypress-axe"],
     "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "baseUrl": "./"
+    "strict": false,
+    "resolveJsonModule": true
   },
   "include": ["**/*.ts"]
 }

@@ -21,6 +21,10 @@ To run a Typescript compilation check:
 npm run typecheck
 ```
 
+This checks the application, integration tests and shared Cypress code. The test configurations use the Node 24
+TypeScript base and retain Cypress types until the Playwright migration. Strict mode remains disabled for this
+codebase; when Playwright is introduced, keep its types compatible with any remaining Cypress tests.
+
 ## Run linter and fix issues
 
 ```
