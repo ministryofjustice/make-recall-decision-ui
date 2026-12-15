@@ -30,7 +30,7 @@ import config from '../../config'
 import { isDateTimeRangeCurrent } from '../../utils/utils'
 import { Notification } from '../../@types/notification'
 import notifications from '../../content/notifications'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 
 jest.mock('../../data/makeDecisionApiClient')
 jest.mock('../../monitoring/azureAppInsights')

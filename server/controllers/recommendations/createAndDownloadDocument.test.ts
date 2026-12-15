@@ -3,7 +3,7 @@ import { mockReq, mockRes } from '../../middleware/testutils/mockRequestUtils'
 import { appInsightsEvent } from '../../monitoring/azureAppInsights'
 import AuditService from '../../services/auditService'
 import { createDocument, getStatuses, updateStatuses } from '../../data/makeDecisionApiClient'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 import { STATUSES } from '../../middleware/recommendationStatusCheck'
 import DOCUMENT_TYPE from '../../@types/make-recall-decision-api/models/DocumentType'
 

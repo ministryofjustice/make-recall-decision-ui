@@ -1,6 +1,6 @@
 import ppcsSearchController from '../../controllers/personSearch/ppcsSearchController'
 import ppcsSearchResultsController from '../../controllers/personSearch/ppcsSearchResultsController'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 import noPpcsSearchResultsController from '../../controllers/personSearch/noPpcsSearchResultsController'
 import type { RouteDefinition } from '../standardRouter'
 import { createRecommendationRouteTemplate, RECOMMENDATION_PREFIX } from '../recommendations'

@@ -1,4 +1,4 @@
-import { HMPPS_AUTH_ROLE } from '../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from './hmppsAuthRole'
 
 export interface Notification {
   headerText?: string

@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker'
 import { HmppsAuthUser } from '../../server/@types/make-recall-decision-api/models/hmpps-auth/User'
-import { HMPPS_AUTH_ROLE } from '../../server/middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../server/@types/hmppsAuthRole'
 import { DataGeneratorWithSeries } from '../@generators/dataGenerators'
 
 export type HmppsAuthUserOptions = {

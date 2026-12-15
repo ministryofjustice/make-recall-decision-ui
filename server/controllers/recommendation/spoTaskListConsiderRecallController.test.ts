@@ -1,6 +1,6 @@
 import spoTaskListConsiderRecallController from './spoTaskListConsiderRecallController'
 import { mockNext, mockReq, mockRes } from '../../middleware/testutils/mockRequestUtils'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 import { appInsightsEvent } from '../../monitoring/azureAppInsights'
 
 jest.mock('../../data/makeDecisionApiClient')

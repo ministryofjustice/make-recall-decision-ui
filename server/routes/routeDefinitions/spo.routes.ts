@@ -14,7 +14,7 @@ import spoRecordDeleteRationaleController from '../../controllers/recommendation
 import spoSeniorManagerEndorsementController from '../../controllers/recommendation/spoSeniorManagerEndorsementController'
 import spoTaskListConsiderRecallController from '../../controllers/recommendation/spoTaskListConsiderRecallController'
 import spoWhyNoRecallController from '../../controllers/recommendation/spoWhyNoRecallController'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 import { and, not, or, statusIsActive } from '../../middleware/check'
 import recommendationStatusCheck, { STATUSES } from '../../middleware/recommendationStatusCheck'
 import { createRecommendationRouteTemplate, RECOMMENDATION_PREFIX } from '../recommendations'

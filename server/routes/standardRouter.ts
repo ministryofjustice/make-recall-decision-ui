@@ -4,7 +4,7 @@ import auth from '../authentication/auth'
 import tokenVerifier from '../data/tokenVerification'
 import populateCurrentUser from '../middleware/populateCurrentUser'
 import type UserService from '../services/userService'
-import { HMPPS_AUTH_ROLE } from '../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../@types/hmppsAuthRole'
 
 export default function standardRouter(userService: UserService): Router {
   const router = Router({ mergeParams: true })
