@@ -106,9 +106,9 @@ jobs:
             ctrf/
       - name: publish test report
         if: ${{ !cancelled() && github.event.repository.visibility == 'public' }}
+        continue-on-error: true
         uses: dorny/test-reporter@a43b3a5f7366b97d083190328d2c652e1a8b6aa2 # v3.0.0
         with:
-          artifact: 'npm_integration_test_artifacts_${{ strategy.job-index }}'
           name: Integration Test Report
           path: 'test_results/**/*.xml'
           reporter: java-junit
@@ -132,5 +132,5 @@ jobs:
       - integration_tests
     with:
       initial-timings: ${{ needs.get-timings.outputs.timings }}
-      updated-timings: ${{ toJSON(needs.integration_test.outputs) }}
+      updated-timings: ${{ toJSON(needs.integration_tests.outputs) }}
       timings-cache-key: 'integration-test-timings'
