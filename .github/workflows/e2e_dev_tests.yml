@@ -5,6 +5,8 @@ on: [workflow_call,workflow_dispatch]
 jobs:
   e2e_dev_tests:
     name: e2e dev tests
+    permissions:
+      contents: read
     runs-on: [self-hosted, Linux, X64, hmpps-github-actions-runner]
     environment: dev
     steps:
