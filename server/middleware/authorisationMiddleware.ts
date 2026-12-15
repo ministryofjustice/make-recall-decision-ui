@@ -28,9 +28,6 @@ export default function authorisationMiddleware(authorisedRoles: string[] = []):
       res.locals.user.hasPpcsAdminRole = roles.includes(HMPPS_AUTH_ROLE.PPCS) // should be HMPPS_AUTH_ROLE.PPCS_ADMIN but the role is not yet available
       res.locals.user.hasOdmRole = roles.includes(HMPPS_AUTH_ROLE.ODM)
 
-      if (res.locals.env === 'preprod') {
-        logger.info(`User roles: ${JSON.stringify(roles)} for path: ${req.path}`)
-      }
       return next()
     }
 
