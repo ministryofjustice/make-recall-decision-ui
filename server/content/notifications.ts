@@ -1,6 +1,6 @@
 import { Notification } from '../@types/notification'
 
-import { HMPPS_AUTH_ROLE } from '../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../@types/hmppsAuthRole'
 
 /**
  * This will display a notification banner on the PoP overview within the given

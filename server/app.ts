@@ -20,7 +20,8 @@ import setUpAuthentication from './middleware/setUpAuthentication'
 import setUpHealthChecks from './middleware/setUpHealthChecks'
 import setUpSentry from './middleware/setUpSentry'
 import setUpWebRequestParsing from './middleware/setupRequestParsing'
-import authorisationMiddleware, { HMPPS_AUTH_ROLE } from './middleware/authorisationMiddleware'
+import authorisationMiddleware from './middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from './@types/hmppsAuthRole'
 import { metricsMiddleware } from './monitoring/metricsApp'
 import appInsightsOperationId from './middleware/appInsightsOperationId'
 import setUpCsrf from './middleware/setUpCsrf'
@@ -51,7 +52,7 @@ export default function createApp(userService: UserService): express.Application
   app.use(setUpStaticResources())
   nunjucksSetup(app, path)
   app.use(setUpAuthentication())
-  app.use(authorisationMiddleware)
+  app.use(authorisationMiddleware())
   app.use(telemetryMiddleware.addUserMetadataToTelemetry())
   app.use(authorisationCheck(hasRole(HMPPS_AUTH_ROLE.PO)))
   app.use(setupRecommendationStatusCheck())

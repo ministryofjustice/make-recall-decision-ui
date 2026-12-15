@@ -13,7 +13,7 @@ import caseSummaryController from '../../controllers/caseSummary/caseSummaryCont
 import replaceCurrentRecommendationController from '../../controllers/recommendations/replaceCurrentRecommendationController'
 import recommendationStatusCheck, { STATUSES } from '../../middleware/recommendationStatusCheck'
 import { and, hasRole, not, or, statusIsActive } from '../../middleware/check'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 import { createRecommendationRouteTemplate, RECOMMENDATION_PREFIX } from '../recommendations'
 import redirectController from '../../controllers/recommendation/redirectController'
 import taskListController from '../../controllers/recommendation/taskListController'

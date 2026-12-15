@@ -1,5 +1,5 @@
 import getActiveNotificationBanner from './notifications'
-import { HMPPS_AUTH_ROLE } from '../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../@types/hmppsAuthRole'
 
 import notifications from '../content/notifications'
 

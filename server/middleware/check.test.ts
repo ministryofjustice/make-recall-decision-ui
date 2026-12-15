@@ -7,7 +7,7 @@ import {
   statusIsActive,
 } from './check'
 import { STATUSES } from './recommendationStatusCheck'
-import { HMPPS_AUTH_ROLE } from './authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../@types/hmppsAuthRole'
 import CUSTODY_GROUP from '../@types/make-recall-decision-api/models/ppud/CustodyGroup'
 import { mockNext, mockReq, mockRes } from './testutils/mockRequestUtils'
 

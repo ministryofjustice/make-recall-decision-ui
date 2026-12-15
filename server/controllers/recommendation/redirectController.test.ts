@@ -3,7 +3,7 @@ import { mockNext, mockReq, mockRes } from '../../middleware/testutils/mockReque
 import redirectController from './redirectController'
 import { getStatuses, updateStatuses } from '../../data/makeDecisionApiClient'
 import { STATUSES } from '../../middleware/recommendationStatusCheck'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 import { SentenceGroup } from '../recommendations/sentenceInformation/formOptions'
 import ppPaths from '../../routes/paths/pp.paths'
 

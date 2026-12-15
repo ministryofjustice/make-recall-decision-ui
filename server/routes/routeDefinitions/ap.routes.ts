@@ -4,7 +4,7 @@ import apRecallRationaleController from '../../controllers/recommendation/apReca
 import apRecordDecisionController from '../../controllers/recommendation/apRecordDecisionController'
 import apWhyNoRecallController from '../../controllers/recommendation/apWhyNoRecallController'
 import licenceConditionsController from '../../controllers/recommendation/licenceConditionsController'
-import { HMPPS_AUTH_ROLE } from '../../middleware/authorisationMiddleware'
+import HMPPS_AUTH_ROLE from '../../@types/hmppsAuthRole'
 import { not, statusIsActive } from '../../middleware/check'
 import recommendationStatusCheck, { STATUSES } from '../../middleware/recommendationStatusCheck'
 import { createRecommendationRouteTemplate, RECOMMENDATION_PREFIX } from '../recommendations'
