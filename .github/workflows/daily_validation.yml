@@ -5,6 +5,8 @@ on:
 jobs:
   validate:
     name: e2e tests against dev
+    permissions:
+      contents: read
     secrets: inherit
     uses: ./.github/workflows/e2e_dev_tests.yml
   notify_slack_of_failure:

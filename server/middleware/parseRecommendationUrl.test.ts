@@ -60,6 +60,20 @@ describe('parseRecommendationUrl', () => {
     })
   })
 
+  it('allows returning to a section on the booking details page', () => {
+    const req = mockReq({
+      ...defaultRequest,
+      query: { fromPageId: 'check-booking-details', fromAnchor: 'check-booking-details-heading-7' },
+    })
+    parseRecommendationUrl(req, res, next)
+    expect(res.locals.urlInfo).toEqual({
+      basePath: `/recommendations/${recommendationId}/`,
+      currentPageId,
+      fromPageId: 'check-booking-details',
+      fromAnchor: 'check-booking-details-heading-7',
+    })
+  })
+
   it("doesn't include fromPageId if it is invalid", () => {
     const fromPageId = 'value'
     const req = mockReq({

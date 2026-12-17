@@ -1,7 +1,12 @@
 {# The default filter uses the default value only if the input value is undefined #}
 {% set doBrowserBack = params.doBrowserBack | default(true) %}
+{% set href = params.href | default("/") %}
+{% if doBrowserBack and urlInfo.fromPageId == 'check-booking-details' and urlInfo.fromAnchor %}
+    {% set doBrowserBack = false %}
+    {% set href = urlInfo.basePath + urlInfo.fromPageId + '#' + urlInfo.fromAnchor %}
+{% endif %}
 
 <nav>
-    <a href={{ params.href | default("/") }} {% if doBrowserBack %} data-js='backlink-btn' {% endif %}
+    <a href="{{ href }}" {% if doBrowserBack %} data-js='backlink-btn' {% endif %}
        class="govuk-back-link">{{ params.text | default("Back") }}</a>
 </nav>

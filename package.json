@@ -36,51 +36,6 @@
     "node": "^24",
     "npm": "^11"
   },
-  "jest": {
-    "preset": "ts-jest",
-    "transform": {
-      "^.+\\.(t|j)sx?$": [
-        "ts-jest",
-        {
-          "isolatedModules": true
-        }
-      ]
-    },
-    "transformIgnorePatterns": [
-      "/node_modules/(?!(@faker-js/faker)/)"
-    ],
-    "collectCoverageFrom": [
-      "server/**/*.{ts,js,jsx,mjs}"
-    ],
-    "coveragePathIgnorePatterns": [
-      "@types"
-    ],
-    "coverageReporters": [
-      "text",
-      "html"
-    ],
-    "testMatch": [
-      "<rootDir>/(server|job)/**/?(*.)(spec|test).{ts,js,jsx,mjs}"
-    ],
-    "testEnvironment": "node",
-    "reporters": [
-      "default",
-      [
-        "jest-junit",
-        {
-          "outputDirectory": "test_results/jest/"
-        }
-      ]
-    ],
-    "moduleFileExtensions": [
-      "web.js",
-      "js",
-      "json",
-      "node",
-      "ts"
-    ],
-    "resetMocks": true
-  },
   "nodemonConfig": {
     "ignore": [
       ".github/*",
@@ -107,16 +62,17 @@
     "@flipt-io/flipt-client-js": "0.5.0",
     "@microsoft/applicationinsights-web": "^3.1.2",
     "@ministryofjustice/frontend": "11.1.0",
-    "@ministryofjustice/hmpps-azure-telemetry": "1.1.0",
+    "@ministryofjustice/hmpps-azure-telemetry": "2.0.0",
+    "@ministryofjustice/hmpps-monitoring": "2.1.0",
     "@ministryofjustice/hmpps-probation-frontend-components": "1.0.1",
-    "@opentelemetry/api": "1.9.0",
+    "@ministryofjustice/hmpps-rest-client": "2.3.0",
+    "@opentelemetry/api": "1.10.0",
     "@sentry/node": "^7.109.0",
     "@sentry/tracing": "^7.109.0",
     "@types/express-serve-static-core": "^4.19.0",
     "@types/multer": "^1.4.11",
     "@types/qs": "^6.15.1",
     "accessible-autocomplete": "^3.0.1",
-    "agentkeepalive": "^4.2.1",
     "assert": "2.1.0",
     "body-parser": "^1.20.3",
     "bunyan": "^1.8.15",
@@ -148,7 +104,6 @@
     "prom-client": "^15.1.1",
     "redis": "^4.6.13",
     "striptags": "3.2.0",
-    "superagent": "^10.0.0",
     "ts-loader": "^9.5.1",
     "url-value-parser": "^2.2.0",
     "util": "0.12.5",
@@ -181,12 +136,11 @@
     "@types/nunjucks": "^3.2.6",
     "@types/passport": "^1.0.16",
     "@types/passport-oauth2": "^1.4.15",
-    "@types/superagent": "^8.1.6",
     "@types/supertest": "^6.0.2",
     "@types/uuid": "^10.0.0",
     "audit-ci": "^7.0.0",
     "axe-core": "4.10.0",
-    "cypress": "^15.16.0",
+    "cypress": "15.21.2",
     "cypress-axe": "1.7.0",
     "cypress-multi-reporters": "^2.0.5",
     "cypress-split": "^1.25.0",
@@ -196,9 +150,9 @@
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
-    "glob": "13.0.6",
-    "jest": "^30.4.2",
-    "jest-html-reporter": "^4.4.0",
+    "glob": "14.0.6",
+    "jest": "30.5.2",
+    "jest-html-reporter": "^4.4.2",
     "jest-junit": "^17.0.0",
     "jsonwebtoken": "^9.0.0",
     "lint-staged": "^17.6.0",
@@ -210,20 +164,25 @@
     "playwright-bdd": "9.2.0",
     "prettier": "^3.2.5",
     "sass": "^1.74.1",
-    "supertest": "^7.0.0",
+    "supertest": "^7.3.2",
     "ts-jest": "^29.4.11",
     "typescript": "^5.9.3",
     "wait-for-expect": "^3.0.2",
     "xml2js": "^0.6.0"
   },
   "overrides": {
-    "@opentelemetry/core": "2.11.0",
+    "@opentelemetry/core@2": "2.12.1",
+    "@opentelemetry/core@3": "3.1.2",
+    "tar": "8.0.2",
     "csurf": {
       "cookie": "0.7.2"
     },
     "express": {
       "proxy-addr": "2.0.8"
     },
-    "moment": "2.31.0"
+    "glob@10 || 13": "^14.0.7",
+    "moment": "2.31.0",
+    "minimatch@10 || 11": "^11.0.10",
+    "qs": "6.16.1"
   }
 }

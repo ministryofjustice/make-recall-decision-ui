@@ -1,4 +1,3 @@
-import { Response } from 'superagent'
 import RestClient from './restClient'
 import PpudRestClient from './ppudRestClient'
 import config from '../config'
@@ -81,7 +80,7 @@ export const searchForPrisonOffender = async (token: string, nomsId: string): Pr
       data: body,
     })) as Promise<PrisonOffenderSearchResponse>
   } catch (err) {
-    if (err.data?.status === 404) {
+    if (err?.data?.status === 404) {
       return undefined
     }
     throw err
@@ -100,7 +99,7 @@ export const prisonSentences = async (token: string, nomsId: string): Promise<Pr
       data: body,
     })) as Promise<PrisonSentenceSequence[]>
   } catch (err) {
-    if (err.data.status === 404) {
+    if (err?.data?.status === 404) {
       return undefined
     }
     throw err
@@ -119,7 +118,7 @@ export const offenderMovements = async (token: string, nomisId: string): Promise
       }
     })
   } catch (err) {
-    if (err.data.status === 404) {
+    if (err?.data?.status === 404) {
       return null
     }
     throw err
@@ -404,12 +403,12 @@ export const updateStatuses = ({
   }) as Promise<RecommendationStatusResponse[]>
 }
 
-export const getDocumentContents = (crn: string, documentId: string, token: string): Promise<Response> => {
+export const getDocumentContents = (crn: string, documentId: string, token: string): Promise<unknown> => {
   return restClient(token).get({
     path: `${routes.getCaseSummary}/${crn}/documents/${documentId}`,
     raw: true,
     responseType: 'arraybuffer',
-  }) as Promise<Response>
+  })
 }
 
 export const createDocument = (

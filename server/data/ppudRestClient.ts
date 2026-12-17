@@ -8,7 +8,7 @@ export default class PpudRestClient extends RestClient {
   }
 
   constructor(name: string, ppudApiConfig: PpudApiConfig, token: string) {
-    super(name, ppudApiConfig, token)
+    super(name, { ...ppudApiConfig, agent: ppudApiConfig.ppudAgent }, token)
     this.ppudTimeout = ppudApiConfig.ppudTimeout
   }
 

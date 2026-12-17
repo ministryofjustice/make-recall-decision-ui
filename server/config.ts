@@ -36,11 +36,14 @@ export interface PpudApiConfig extends ApiConfig {
     response: number
     deadline: number
   }
+  ppudAgent: AgentConfig
 }
 
 export default {
   buildNumber: get('BUILD_NUMBER', '1_0_0', requiredInProduction),
   gitRef: get('GIT_REF', 'xxxxxxxxxxxxxxxxxxx', requiredInProduction),
+  branchName: get('GIT_BRANCH', 'main'),
+  productId: get('PRODUCT_ID', 'HMPPS520'),
   https: production,
   applicationName: 'Consider a recall',
   staticResourceCacheDuration: '1h',
@@ -89,6 +92,7 @@ export default {
         response: Number(get('MAKE_RECALL_DECISION_API_PPUD_TIMEOUT_RESPONSE', 300000)),
         deadline: Number(get('MAKE_RECALL_DECISION_API_PPUD_TIMEOUT_DEADLINE', 300000)),
       },
+      ppudAgent: new AgentConfig(Number(get('MAKE_RECALL_DECISION_API_PPUD_TIMEOUT_RESPONSE', 300000))),
       agent: new AgentConfig(Number(get('MAKE_RECALL_DECISION_API_TIMEOUT_RESPONSE', 90000))),
     },
     tokenVerification: {
@@ -120,7 +124,7 @@ export default {
         'https://probation-frontend-components-dev.hmpps.service.justice.gov.uk',
         requiredInProduction,
       ),
-      healthPath: '/health/ping',
+      healthPath: '/health',
     },
     fliptClient: {
       namespace: get('FLIPT_NAMESPACE', 'consider-a-recall', requiredInProduction),
