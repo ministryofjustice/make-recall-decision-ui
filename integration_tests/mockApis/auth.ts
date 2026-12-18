@@ -119,7 +119,7 @@ const token = opts =>
       jsonBody: {
         access_token: createToken(opts),
         token_type: 'bearer',
-        user_name: 'USER1',
+        user_name: opts?.username ?? 'USER1',
         expires_in: 599,
         scope: 'read',
         internalUser: true,
@@ -139,7 +139,7 @@ const stubUser = (opts: AuthStubOpts = {}) =>
         'Content-Type': 'application/json;charset=UTF-8',
       },
       jsonBody: {
-        username: opts.username ?? 'USER1',
+        username: opts?.username ?? 'USER1',
         active: true,
         name: 'joe bloggs',
         authSource: 'delius',
