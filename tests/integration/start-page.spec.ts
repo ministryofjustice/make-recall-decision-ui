@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import StartPage from '../pageObjects/start.page'
 import helpers from './helpers/commonHelpers'
-import { searchMappedUsers } from '../../integration_tests/mockApis/makeRecallDecisionApi'
+// import { searchMappedUsers } from '../../integration_tests/mockApis/makeRecallDecisionApi'
 
 test.describe('Start page', () => {
   test.describe('As a regular PO user', () => {
