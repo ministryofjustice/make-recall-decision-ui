@@ -34,7 +34,7 @@ export default class LoginPage extends BasePage implements PageObject {
   }
 
   async acceptAcceptableUseStatement() {
-    const heading = this.page.locator('h1.govuk-heading-l')
+    const heading = this.page.locator('h1')
 
     if ((await heading.textContent())?.trim() !== 'Acceptable use statement') {
       return
