@@ -104,7 +104,7 @@ const manageDetails = () =>
     },
   })
 
-const token = opts =>
+const token = (opts = null) =>
   stubFor({
     request: {
       method: 'POST',
