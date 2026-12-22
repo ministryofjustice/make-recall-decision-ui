@@ -1,20 +1,21 @@
 import express, { Router } from 'express'
 import { monitoringMiddleware, endpointHealthComponent } from '@ministryofjustice/hmpps-monitoring'
 
+import type { ApplicationInfo } from '../applicationInfo'
 import logger from '../../logger'
 import config from '../config'
 import routes from '../../api/routes'
 
-export default function setUpHealthChecks(): Router {
+export default function setUpHealthChecks(applicationInfo: ApplicationInfo): Router {
   const router = express.Router()
 
   const middleware = monitoringMiddleware({
     applicationInfo: {
-      buildNumber: config.buildNumber,
-      gitRef: config.gitRef,
-      branchName: config.branchName,
-      applicationName: config.applicationName,
-      productId: config.productId,
+      ...applicationInfo,
+      additionalFields: {
+        gitRef: applicationInfo.gitRef,
+        gitShortHash: applicationInfo.gitShortHash,
+      },
     },
     healthComponents: [
       endpointHealthComponent(logger, 'hmppsAuth', {
