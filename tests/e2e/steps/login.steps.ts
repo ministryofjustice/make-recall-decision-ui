@@ -22,6 +22,6 @@ Then('I should see the start page', async ({ page }) => {
   const startPage = new StartPage(page)
   await startPage.expectHeading()
 
-  await new LoginPage(page).signOut(page)
+  await new LoginPage(page).signOut()
   await new LoginPage(page).expectHeading()
 })

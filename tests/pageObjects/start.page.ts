@@ -9,6 +9,10 @@ export default class StartPage extends BasePage implements PageObject {
   readonly submitButton = this.page.getByRole('button', { name: /Start now/, exact: true })
 
   async expectHeading() {
-    await expect(this.page.getByRole('heading', { name: /Consider a recall/, exact: true })).toBeVisible()
+    await expect(this.heading).toBeVisible()
+  }
+
+  async expectPpcsHeading() {
+    await expect(this.ppcsHeading).toBeVisible()
   }
 }
