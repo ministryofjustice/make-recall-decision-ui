@@ -56,7 +56,7 @@ jobs:
   playwright_e2e_local_tests:
     name: Run playwright e2e tests locally
     permissions:
-      actions: write
+      actions: read
       contents: read
       checks: write
     needs: [node_build]
