@@ -208,6 +208,7 @@ const strings: Record<string, Record<string, string>> = {
     apRecordDecisionDNTR: 'Record the decison in NDelius',
     reviewPractitionersConcerns: "Review practitioner's concerns",
     spoTaskListConsiderRecall: 'Consider a recall',
+    spoTaskListConsiderRecallNew: 'Consider and explain your recall decision',
     taskListConsiderRecall: 'Consider a recall',
     shareCaseWithManager: 'Share this case with your manager',
     shareCaseWithAdmin: 'Share with a case admin',

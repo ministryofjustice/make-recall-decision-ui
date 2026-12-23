@@ -17,7 +17,6 @@ async function get(req: Request, res: Response, next: NextFunction) {
 
   const allTasksCompleted =
     reviewPractitionersConcernsCompleted && reviewOffenderProfileCompleted && explainTheDecisionCompleted
-
   res.locals = {
     ...res.locals,
     crn: recommendation.crn,

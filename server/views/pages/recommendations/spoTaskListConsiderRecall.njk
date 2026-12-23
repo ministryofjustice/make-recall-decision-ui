@@ -9,9 +9,13 @@
 {% block content %}
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds-from-desktop">
-
-            <h1 class='govuk-heading-l'>{{ pageHeadings[page.id] }}</h1>
-            <p class='govuk-body'>You need to consider whether or not to recall this person.</p>
+            {% if flags.newCounterSignatureFlow %}
+                <h1 class='govuk-heading-l'>{{ pageHeadings['spoTaskListConsiderRecallNew'] }}</h1>
+                <p class='govuk-body'>Review the information about [PoP] and explain your decision on the recall recommendation.</p>
+            {% else %}
+                <h1 class='govuk-heading-l'>{{ pageHeadings[page.id] }}</h1>
+                <p class='govuk-body'>You need to consider whether or not to recall this person.</p>
+            {% endif %}
             <ol class="moj-task-list govuk-!-margin-top-8">
                 <li>
                     <ul class="moj-task-list__items">
@@ -54,4 +58,3 @@
     </div>
 
 {% endblock %}
-

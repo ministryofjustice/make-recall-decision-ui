@@ -1367,6 +1367,44 @@ context('Make a recommendation', () => {
       cy.signIn({ roles: ['ROLE_MAKE_RECALL_DECISION_SPO'] })
     })
 
+    it('shows the redesigned task list copy when the new counter signature flow is enabled', () => {
+      cy.task('getRecommendation', {
+        statusCode: 200,
+        response: { ...completeRecommendationResponse, recallConsideredList: null },
+      })
+      cy.task('getStatuses', {
+        statusCode: 200,
+        response: [{ name: RECOMMENDATION_STATUS.SPO_CONSIDER_RECALL, active: true }],
+      })
+
+      cy.visit(
+        `${sharedPaths.recommendations}/${recommendationId}/spo-task-list-consider-recall?newCounterSignatureFlow=1`,
+      )
+
+      cy.pageHeading().should('equal', 'Consider and explain your recall decision')
+      cy.contains('Review the information about [PoP] and explain your decision on the recall recommendation.').should(
+        'exist',
+      )
+    })
+
+    it('shows the existing task list copy when the new counter signature flow is disabled', () => {
+      cy.task('getRecommendation', {
+        statusCode: 200,
+        response: { ...completeRecommendationResponse, recallConsideredList: null },
+      })
+      cy.task('getStatuses', {
+        statusCode: 200,
+        response: [{ name: RECOMMENDATION_STATUS.SPO_CONSIDER_RECALL, active: true }],
+      })
+
+      cy.visit(
+        `${sharedPaths.recommendations}/${recommendationId}/spo-task-list-consider-recall?newCounterSignatureFlow=0`,
+      )
+
+      cy.pageHeading().should('equal', 'Consider a recall')
+      cy.contains('You need to consider whether or not to recall this person.').should('exist')
+    })
+
     it("present Review Practitioner's concerns and return to task list", () => {
       cy.task('getRecommendation', {
         statusCode: 200,
