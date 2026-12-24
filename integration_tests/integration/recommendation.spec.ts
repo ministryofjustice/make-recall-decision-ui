@@ -1385,6 +1385,13 @@ context('Make a recommendation', () => {
       cy.contains('Review the information about [PoP] and explain your decision on the recall recommendation.').should(
         'exist',
       )
+      testBackLink(`${sharedPaths.recommendations}/${recommendationId}/${sharedPaths.taskList}`, 'Back', false)
+      cy.get('a.govuk-back-link').click()
+      cy.location('pathname').should(
+        'equal',
+        `${sharedPaths.recommendations}/${recommendationId}/${sharedPaths.taskList}`,
+      )
+      cy.pageHeading().should('contain', 'Part A for Jane Bloggs')
     })
 
     it('shows the existing task list copy when the new counter signature flow is disabled', () => {
@@ -1403,6 +1410,7 @@ context('Make a recommendation', () => {
 
       cy.pageHeading().should('equal', 'Consider a recall')
       cy.contains('You need to consider whether or not to recall this person.').should('exist')
+      testStandardBackLink()
     })
 
     it("present Review Practitioner's concerns and return to task list", () => {
