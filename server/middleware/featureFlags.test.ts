@@ -1,7 +1,7 @@
 import { Response } from 'express'
 import { faker } from '@faker-js/faker'
 import productionEnvValues from '../testUtils/testConstants'
-import { determineEnvFeatureOverride, readFeatureFlags } from './featureFlags'
+import { determineEnvFeatureOverride, featureFlagsDefaults, readFeatureFlags } from './featureFlags'
 import { mockReq, mockRes } from './testutils/mockRequestUtils'
 import FeatureFlagService from '../services/featureFlagService'
 
@@ -34,6 +34,28 @@ describe('determineEnvFeatureOverride', () => {
     process.env[featureKey(testFeatureKey)] = faker.date.past().toISOString()
     expect(Object.keys(process.env)).toContain(featureKey(testFeatureKey))
     expect(determineEnvFeatureOverride(testFeatureKey)).toBeTruthy()
+  })
+})
+
+describe('featureFlagsDefaults', () => {
+  it('removes the ui prefix and includes the new counter signature description', async () => {
+    mockFFServiceGetAll.mockResolvedValueOnce([
+      {
+        key: 'ui-newCounterSignatureFlow',
+        description: 'bar',
+        enabled: true,
+        type: 'BOOLEAN_FLAG_TYPE',
+      },
+    ])
+
+    await expect(featureFlagsDefaults(mockRes().locals.user)).resolves.toEqual([
+      {
+        key: 'newCounterSignatureFlow',
+        description: 'New Counter Signature flag for redesign and implementation of the counter signature flow',
+        enabled: true,
+        type: 'BOOLEAN_FLAG_TYPE',
+      },
+    ])
   })
 })
 

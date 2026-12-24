@@ -30,6 +30,12 @@ export default [
     description: 'Enables the booking tool for PPCS users',
     enabled: false,
   },
+  {
+    name: 'New Counter Signature Flow',
+    key: 'ui-newCounterSignatureFlow',
+    description: 'New Counter Signature flag for redesign and implementation of the counter signature flow',
+    enabled: false,
+  },
   // Note that the flags listed in this file will be recognised as flags in the integration tests, but the enabled value
   // won't have any effect. It looks like this is due to the evaluation step (featureFlagService.isFeatureEnabled) not
   // being mocked or influenced in any way for the tests, resulting in their results not having any 'enabled' value.
