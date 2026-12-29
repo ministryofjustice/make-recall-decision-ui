@@ -48,7 +48,11 @@ const filterContactsBySearch = ({
         }),
       ]
     } else {
-      const patterns = selectedFilters.map(filter => new RegExp(`.*\\b${filter}.*`, 'i'))
+      const patterns = selectedFilters.map(filter => {
+        const escapedFilter = filter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        const wordBoundary = /^\w/.test(filter) ? '\\b' : ''
+        return new RegExp(`.*${wordBoundary}${escapedFilter}.*`, 'i')
+      })
       filteredContacts = contacts
         .map((contact): DecoratedContact => {
           return {

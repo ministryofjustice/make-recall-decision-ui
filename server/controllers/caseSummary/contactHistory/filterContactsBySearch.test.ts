@@ -332,4 +332,60 @@ describe('filterContactsBySearch', () => {
       { text: 'Derby', href: '?searchFilters=Responsible%20officer' },
     ])
   })
+
+  it('does not throw when a search term contains an unmatched regular expression character', () => {
+    expect(() =>
+      filterContactsBySearch({
+        contacts: contactList,
+        filters: {
+          ...defaultFilters,
+          searchFilters: '(NS',
+        },
+      }),
+    ).not.toThrow()
+  })
+
+  it('matches a search term containing brackets literally', () => {
+    const contactsWithSimilarText = [
+      ...contactList,
+      {
+        code: 'TEST',
+        descriptionType: 'Test contact',
+        contactStartDate: '2022-04-21T10:03:00Z',
+        notes: 'Office visit NS today',
+        systemGenerated: false,
+      },
+    ] as ContactSummaryResponse[]
+    const { contacts } = filterContactsBySearch({
+      contacts: contactsWithSimilarText,
+      filters: {
+        ...defaultFilters,
+        searchFilters: '(NS)',
+      },
+    })
+    expect(contacts).toHaveLength(1)
+    expect(contacts[0].descriptionType).toBe('Planned Office Visit (NS)')
+  })
+
+  it('matches a dot in a search term literally', () => {
+    const contactsWithSimilarText = [
+      ...contactList,
+      {
+        code: 'TEST',
+        descriptionType: 'Test contact',
+        contactStartDate: '2022-04-21T10:03:00Z',
+        notes: 'Seen MrX today',
+        systemGenerated: false,
+      },
+    ] as ContactSummaryResponse[]
+    const { contacts } = filterContactsBySearch({
+      contacts: contactsWithSimilarText,
+      filters: {
+        ...defaultFilters,
+        searchFilters: 'Mr.',
+      },
+    })
+    expect(contacts.map(contact => contact.notes)).not.toContain('Seen MrX today')
+    expect(contacts).toHaveLength(1)
+  })
 })
