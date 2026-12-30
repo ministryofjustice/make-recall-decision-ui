@@ -74,7 +74,6 @@ async function post(req: Request, res: Response, _: NextFunction) {
     req.session.errors = errors
     return res.redirect(303, req.originalUrl)
   }
-  console.log('newCounterSignatureFlow: ', flags?.newCounterSignatureFlow, 'PhoneNo: ', telephone)
   await updateRecommendation({
     recommendationId,
     valuesToSave: isSpoMode()
