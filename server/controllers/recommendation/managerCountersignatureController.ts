@@ -33,6 +33,7 @@ async function get(req: Request, res: Response, next: NextFunction) {
       errors: res.locals.errors,
       managerCountersignatureExposition:
         mode === 'SPO' ? recommendation.countersignSpoExposition : recommendation.countersignAcoExposition,
+      telephone: mode === 'SPO' ? recommendation.countersignSpoTelephone : undefined,
     },
   }
 
@@ -42,7 +43,7 @@ async function get(req: Request, res: Response, next: NextFunction) {
 
 async function post(req: Request, res: Response, _: NextFunction) {
   const { recommendationId } = req.params
-  const { managerCountersignatureExposition, mode, crn } = req.body
+  const { managerCountersignatureExposition, telephone, mode, crn } = req.body
 
   if (mode !== 'SPO' && mode !== 'ACO') {
     throw new Error('Invalid mode')
@@ -73,11 +74,14 @@ async function post(req: Request, res: Response, _: NextFunction) {
     req.session.errors = errors
     return res.redirect(303, req.originalUrl)
   }
-
+  console.log('newCounterSignatureFlow: ', flags?.newCounterSignatureFlow, 'PhoneNo: ', telephone)
   await updateRecommendation({
     recommendationId,
     valuesToSave: isSpoMode()
-      ? { countersignSpoExposition: managerCountersignatureExposition }
+      ? {
+          countersignSpoExposition: managerCountersignatureExposition,
+          ...(flags?.newCounterSignatureFlow && telephone !== undefined ? { countersignSpoTelephone: telephone } : {}),
+        }
       : { countersignAcoExposition: managerCountersignatureExposition },
     token,
     featureFlags: flags,

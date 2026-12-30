@@ -1871,6 +1871,58 @@ context('Make a recommendation', () => {
 
       cy.pageHeading().should('equal', 'Line manager countersignature')
     })
+    it('presents the new countersignature heading and body when the flow is enabled', () => {
+      cy.task('getRecommendation', {
+        statusCode: 200,
+        response: { ...completeRecommendationResponse },
+      })
+      cy.task('getStatuses', {
+        statusCode: 200,
+        response: [{ name: RECOMMENDATION_STATUS.SPO_SIGNATURE_REQUESTED, active: true }],
+      })
+
+      cy.visit(`${sharedPaths.recommendations}/${recommendationId}/spo-countersignature?newCounterSignatureFlow=1`)
+
+      cy.pageHeading().should('equal', 'Countersign this Part A')
+      cy.contains('By countersigning, you agree that:')
+      cy.contains('you’re satisfied with the quality of the report')
+      cy.contains('Your countersignature will be recorded on the Part A.')
+      cy.getElement('Phone number (optional)').should('exist')
+      cy.contains('This will appear on the Part A.')
+    })
+
+    it('presents the new phone number label and hint when the flow is enabled', () => {
+      cy.task('getRecommendation', {
+        statusCode: 200,
+        response: { ...completeRecommendationResponse },
+      })
+      cy.task('getStatuses', {
+        statusCode: 200,
+        response: [{ name: RECOMMENDATION_STATUS.SPO_SIGNATURE_REQUESTED, active: true }],
+      })
+
+      cy.visit(`${sharedPaths.recommendations}/${recommendationId}/countersigning-telephone?newCounterSignatureFlow=1`)
+
+      cy.getElement('Phone number (optional)').should('exist')
+      cy.contains('This will appear on the Part A.')
+    })
+
+    it('keeps the existing countersignature content for ACO', () => {
+      cy.task('getRecommendation', {
+        statusCode: 200,
+        response: { ...completeRecommendationResponse },
+      })
+      cy.task('getStatuses', {
+        statusCode: 200,
+        response: [{ name: RECOMMENDATION_STATUS.ACO_SIGNATURE_REQUESTED, active: true }],
+      })
+
+      cy.visit(`${sharedPaths.recommendations}/${recommendationId}/aco-countersignature?newCounterSignatureFlow=1`)
+
+      cy.pageHeading().should('equal', 'Senior manager countersignature')
+      cy.contains('I agree that:')
+      cy.contains("I'm satisfied with the quality of the report")
+    })
     it('present countersign confirmation', () => {
       cy.task('getRecommendation', {
         statusCode: 200,

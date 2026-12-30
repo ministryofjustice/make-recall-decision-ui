@@ -4,11 +4,28 @@ import recommendationApiResponse from '../../../api/responses/get-recommendation
 import managerCountersignatureController from './managerCountersignatureController'
 import { STATUSES } from '../../middleware/recommendationStatusCheck'
 import { appInsightsEvent } from '../../monitoring/azureAppInsights'
+import strings from '../../textStrings/en'
 
 jest.mock('../../data/makeDecisionApiClient')
 jest.mock('../../monitoring/azureAppInsights')
 
 describe('get', () => {
+  it('uses the SPO mode with the new counter signature flow enabled', async () => {
+    ;(getStatuses as jest.Mock).mockResolvedValue([{ name: STATUSES.SPO_SIGNATURE_REQUESTED, active: true }])
+    const res = mockRes({
+      locals: {
+        flags: { newCounterSignatureFlow: true },
+        recommendation: { crn: 'X123' },
+      },
+    })
+
+    await managerCountersignatureController.get(mockReq(), res, mockNext())
+
+    expect(res.locals.mode).toEqual('SPO')
+    expect(res.locals.page).toEqual({ id: 'lineManagerCountersignature' })
+    expect(strings.pageHeadings.countersignThisPartA).toEqual('Countersign this Part A')
+  })
+
   it('load with no data', async () => {
     ;(getStatuses as jest.Mock).mockResolvedValue([{ name: STATUSES.SPO_SIGNATURE_REQUESTED, active: true }])
     const res = mockRes({
@@ -47,12 +64,17 @@ describe('get', () => {
     ;(getStatuses as jest.Mock).mockResolvedValue([{ name: STATUSES.SPO_SIGNATURE_REQUESTED, active: true }])
     const res = mockRes({
       locals: {
-        recommendation: { countersignSpoExposition: 'Countersignature text' },
+        flags: { newCounterSignatureFlow: true },
+        recommendation: {
+          countersignSpoExposition: 'Countersignature text',
+          countersignSpoTelephone: '01234567890',
+        },
       },
     })
 
     await managerCountersignatureController.get(mockReq(), res, mockNext())
     expect(res.locals.inputDisplayValues.managerCountersignatureExposition).toEqual('Countersignature text')
+    expect(res.locals.inputDisplayValues.telephone).toEqual('01234567890')
   })
 
   it('load with existing data for ACO', async () => {
@@ -111,7 +133,6 @@ describe('post', () => {
       params: { recommendationId: '123' },
       body: { mode: 'SPO', managerCountersignatureExposition: 'some value', crn },
     })
-
     const res = mockRes({
       token: 'token1',
       locals: {
@@ -153,6 +174,43 @@ describe('post', () => {
 
     expect(res.redirect).toHaveBeenCalledWith(303, `/recommendations/123/countersign-confirmation`)
     expect(next).not.toHaveBeenCalled() // end of the line for posts.
+  })
+
+  it('post with valid data for SPO and the new counter signature flow', async () => {
+    ;(updateRecommendation as jest.Mock).mockResolvedValue(recommendationApiResponse)
+
+    const basePath = `/recommendations/123/`
+    const req = mockReq({
+      params: { recommendationId: '123' },
+      body: {
+        mode: 'SPO',
+        managerCountersignatureExposition: 'some value',
+        telephone: '01234567890',
+        crn,
+      },
+    })
+
+    const res = mockRes({
+      token: 'token1',
+      locals: {
+        flags: { newCounterSignatureFlow: true },
+        recommendation: { personOnProbation: { name: 'Joe Bloggs' } },
+        urlInfo: { basePath },
+        user: { username: userName, region: { code: regionCode, name: regionName } },
+      },
+    })
+
+    await managerCountersignatureController.post(req, res, mockNext())
+
+    expect(updateRecommendation).toHaveBeenCalledWith({
+      recommendationId: '123',
+      token: 'token1',
+      valuesToSave: {
+        countersignSpoExposition: 'some value',
+        countersignSpoTelephone: '01234567890',
+      },
+      featureFlags: { newCounterSignatureFlow: true },
+    })
   })
 
   it('post with valid data for ACO', async () => {
