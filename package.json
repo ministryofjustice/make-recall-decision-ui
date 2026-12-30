@@ -167,7 +167,7 @@
   "overrides": {
     "@opentelemetry/core@2": "2.12.1",
     "@opentelemetry/core@3": "3.1.2",
-    "tar": "8.0.2",
+    "tar": "8.1.9",
     "csurf": {
       "cookie": "0.7.2"
     },
