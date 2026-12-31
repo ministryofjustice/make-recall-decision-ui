@@ -41,9 +41,15 @@
                             <span class="moj-task-list__task-name">
                             {% if lineManagerCountersignLink %}
                                 {% if isSpoRationaleRecorded %}
-                                    <a aria-describedby='task-list-status-lineManagerCounterSignature'
-                                    href="{{ changeLinkUrl({ pageUrlSlug: 'countersigning-telephone', urlInfo: urlInfo, fromAnchor: 'countersign-part-a' }) }}">
-                                    {{ pageHeadings.lineManagerCounterSignature }}</a>
+                                    {% if flags.newCounterSignatureFlow %}
+                                        <a aria-describedby='task-list-status-lineManagerCounterSignature'
+                                        href="{{ changeLinkUrl({ pageUrlSlug: 'spo-countersignature', urlInfo: urlInfo, fromAnchor: 'countersign-part-a' }) }}">
+                                        {{ pageHeadings.lineManagerCounterSignature }}</a>
+                                    {% else %}
+                                        <a aria-describedby='task-list-status-lineManagerCounterSignature'
+                                        href="{{ changeLinkUrl({ pageUrlSlug: 'countersigning-telephone', urlInfo: urlInfo, fromAnchor: 'countersign-part-a' }) }}">
+                                        {{ pageHeadings.lineManagerCounterSignature }}</a>
+                                    {% endif %}
                                 {% else %}
                                     <a aria-describedby='task-list-status-lineManagerCounterSignature'
                                     href="{{ changeLinkUrl({ pageUrlSlug: 'rationale-check', urlInfo: urlInfo, fromAnchor: 'countersign-part-a' }) }}">

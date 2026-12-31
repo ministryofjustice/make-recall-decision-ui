@@ -71,6 +71,28 @@ describe('post', () => {
     expect(next).not.toHaveBeenCalled() // end of the line for posts.
   })
 
+  it('post NO with the new counter signature flow', async () => {
+    const basePath = `/recommendations/123/`
+    const req = mockReq({
+      params: { recommendationId: '123' },
+      body: {
+        crn: 'X098092',
+        rationaleCheck: 'NO',
+      },
+    })
+
+    const res = mockRes({
+      locals: {
+        flags: { newCounterSignatureFlow: true },
+        urlInfo: { basePath },
+      },
+    })
+
+    await rationaleCheckController.post(req, res, mockNext())
+
+    expect(res.redirect).toHaveBeenCalledWith(303, `/recommendations/123/spo-countersignature`)
+  })
+
   it('post with invalid data', async () => {
     const req = mockReq({
       originalUrl: 'some-url',

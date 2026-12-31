@@ -193,6 +193,7 @@ const strings: Record<string, Record<string, string>> = {
     rationaleCheck: 'You must record your rationale',
     lineManagerCountersignature: 'Line manager countersignature',
     seniorManagerCountersignature: 'Senior manager countersignature',
+    countersignThisPartA: 'Countersign this Part A',
     countersigningTelephone: 'Enter your telephone number',
     recordConsideration: 'Record the consideration in NDelius',
     spoRecallRationale: 'Explain the decision',

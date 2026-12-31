@@ -31,6 +31,12 @@ export default [
     enabled: false,
   },
   {
+    name: 'New counter signature flow',
+    key: 'ui-newCounterSignatureFlow',
+    description: 'Uses the updated SPO countersignature page',
+    enabled: false,
+  },
+  {
     name: 'New Counter Signature Flow',
     key: 'ui-newCounterSignatureFlow',
     description: 'New Counter Signature flag for redesign and implementation of the counter signature flow',
