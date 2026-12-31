@@ -20,7 +20,7 @@ function get(req: Request, res: Response, next: NextFunction) {
 
 async function post(req: Request, res: Response, _: NextFunction) {
   const { rationaleCheck } = req.body
-  const { urlInfo } = res.locals
+  const { flags, urlInfo } = res.locals
 
   if (!isDefined(rationaleCheck)) {
     const errorId = 'missingRationaleCheck'
@@ -34,8 +34,9 @@ async function post(req: Request, res: Response, _: NextFunction) {
     ]
     return res.redirect(303, req.originalUrl)
   }
+  const countersignPageId = flags?.newCounterSignatureFlow ? 'spo-countersignature' : 'countersigning-telephone'
   const nextPageId =
-    rationaleCheck === 'YES' ? 'spo-task-list-consider-recall?fromPageId=rationale-check' : 'countersigning-telephone'
+    rationaleCheck === 'YES' ? 'spo-task-list-consider-recall?fromPageId=rationale-check' : countersignPageId
   return res.redirect(303, `${urlInfo.basePath}${nextPageId}`)
 }
 
