@@ -439,6 +439,29 @@ context('Make a recommendation - form validation', () => {
       errorText: 'Add a comment to confirm your countersignature',
     })
   })
+  it('retains the submitted phone number when the SPO countersignature explanation is missing', () => {
+    cy.signIn({ roles: ['ROLE_MAKE_RECALL_DECISION_SPO'] })
+    cy.task('getRecommendation', {
+      statusCode: 200,
+      response: {
+        ...recommendationResponse,
+        countersignSpoTelephone: '01234567890',
+        countersignSpoExposition: 'Previous explanation',
+      },
+    })
+    cy.task('getStatuses', { statusCode: 200, response: [{ name: 'SPO_SIGNATURE_REQUESTED', active: true }] })
+    cy.visit(`${sharedPaths.recommendations}/${recommendationId}/spo-countersignature?newCounterSignatureFlow=1`)
+    cy.get('#managerCountersignatureExposition').clear()
+    cy.get('#telephone').clear()
+    cy.get('#telephone').type('07123456789')
+    cy.clickButton('Countersign')
+    cy.assertErrorMessage({
+      fieldName: 'managerCountersignatureExposition',
+      errorText: 'Add a comment to confirm your countersignature',
+    })
+    cy.get('#managerCountersignatureExposition').should('have.value', '')
+    cy.get('#telephone').should('have.value', '07123456789')
+  })
   it('ACO countersignature', () => {
     cy.signIn({ roles: ['ROLE_MAKE_RECALL_DECISION_SPO'] })
     cy.task('getRecommendation', { statusCode: 200, response: recommendationResponse })

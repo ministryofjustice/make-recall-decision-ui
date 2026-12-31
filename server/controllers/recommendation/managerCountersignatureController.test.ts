@@ -89,6 +89,38 @@ describe('get', () => {
     expect(res.locals.inputDisplayValues.managerCountersignatureExposition).toEqual('Countersignature text')
   })
 
+  it.each(['07123456789', ''])('redisplays submitted phone number "%s" instead of saved values', async telephone => {
+    ;(getStatuses as jest.Mock).mockResolvedValue([{ name: STATUSES.SPO_SIGNATURE_REQUESTED, active: true }])
+    const res = mockRes({
+      locals: {
+        recommendation: {
+          countersignSpoExposition: 'Saved explanation',
+          countersignSpoTelephone: '01234567890',
+        },
+        unsavedValues: { managerCountersignatureExposition: '', telephone },
+      },
+    })
+
+    await managerCountersignatureController.get(mockReq(), res, mockNext())
+
+    expect(res.locals.inputDisplayValues.managerCountersignatureExposition).toBe('')
+    expect(res.locals.inputDisplayValues.telephone).toBe(telephone)
+  })
+
+  it('redisplays a blank ACO explanation instead of the saved explanation', async () => {
+    ;(getStatuses as jest.Mock).mockResolvedValue([{ name: STATUSES.ACO_SIGNATURE_REQUESTED, active: true }])
+    const res = mockRes({
+      locals: {
+        recommendation: { countersignAcoExposition: 'Saved explanation' },
+        unsavedValues: { managerCountersignatureExposition: '' },
+      },
+    })
+
+    await managerCountersignatureController.get(mockReq(), res, mockNext())
+
+    expect(res.locals.inputDisplayValues.managerCountersignatureExposition).toBe('')
+  })
+
   it('initial load with error data', async () => {
     const errors = {
       list: [
@@ -195,7 +227,7 @@ describe('post', () => {
       locals: {
         flags: { newCounterSignatureFlow: true },
         recommendation: { personOnProbation: { name: 'Joe Bloggs' } },
-        urlInfo: { basePath },
+        urlInfo: { basePath, fromPageId: 'task-list', fromAnchor: 'countersign-part-a' },
         user: { username: userName, region: { code: regionCode, name: regionName } },
       },
     })
@@ -211,6 +243,7 @@ describe('post', () => {
       },
       featureFlags: { newCounterSignatureFlow: true },
     })
+    expect(res.redirect).toHaveBeenCalledWith(303, '/recommendations/123/countersign-confirmation')
   })
 
   it('post with valid data for ACO', async () => {
@@ -271,7 +304,7 @@ describe('post', () => {
     const req = mockReq({
       originalUrl: 'some-url',
       params: { recommendationId: '123' },
-      body: { mode: 'SPO', managerCountersignatureExposition: '' },
+      body: { mode: 'SPO', managerCountersignatureExposition: '', telephone: '07123456789' },
     })
 
     const res = mockRes({
@@ -285,6 +318,11 @@ describe('post', () => {
     await managerCountersignatureController.post(req, res, mockNext())
 
     expect(updateRecommendation).not.toHaveBeenCalled()
+    expect(updateStatuses).not.toHaveBeenCalled()
+    expect(req.session.unsavedValues).toEqual({
+      managerCountersignatureExposition: '',
+      telephone: '07123456789',
+    })
     expect(req.session.errors).toEqual([
       {
         errorId: 'missingManagerCountersignatureExposition',

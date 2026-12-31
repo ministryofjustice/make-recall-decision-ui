@@ -63,9 +63,8 @@
                             <label class="govuk-heading-m govuk-label govuk-label--m" for="telephone">
                               Phone number (optional)
                             </label>
-                            <div class="govuk-hint">This will appear on the Part A.</div>
-                            <input class="govuk-input govuk-input--width-20" id="telephone" name="telephone" type="text" value="{{ inputDisplayValues.telephone }}">
-                          </div>
+                            <div class="govuk-hint" id="telephone-hint">This will appear on the Part A.</div>
+                             <input class="govuk-input govuk-input--width-20" id="telephone" name="telephone" type="text" aria-describedby="telephone-hint" value="{{ inputDisplayValues.telephone }}">                          </div>
                         {% endif %}
                     </fieldset>
                 </div>

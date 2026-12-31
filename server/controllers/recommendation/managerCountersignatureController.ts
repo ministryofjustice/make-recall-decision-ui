@@ -9,7 +9,7 @@ import { appInsightsEvent } from '../../monitoring/azureAppInsights'
 import EVENTS from '../../utils/constants'
 
 async function get(req: Request, res: Response, next: NextFunction) {
-  const { recommendation, user } = res.locals
+  const { recommendation, user, unsavedValues } = res.locals
 
   const statuses = await getStatuses({
     recommendationId: String(recommendation.id),
@@ -22,6 +22,9 @@ async function get(req: Request, res: Response, next: NextFunction) {
 
   const mode = isSpoSignatureRequested ? 'SPO' : 'ACO'
   const pageId = isSpoSignatureRequested ? 'lineManagerCountersignature' : 'seniorManagerCountersignature'
+  const savedExposition =
+    mode === 'SPO' ? recommendation.countersignSpoExposition : recommendation.countersignAcoExposition
+  const savedTelephone = mode === 'SPO' ? recommendation.countersignSpoTelephone : undefined
 
   res.locals = {
     ...res.locals,
@@ -31,9 +34,10 @@ async function get(req: Request, res: Response, next: NextFunction) {
     mode,
     inputDisplayValues: {
       errors: res.locals.errors,
-      managerCountersignatureExposition:
-        mode === 'SPO' ? recommendation.countersignSpoExposition : recommendation.countersignAcoExposition,
-      telephone: mode === 'SPO' ? recommendation.countersignSpoTelephone : undefined,
+      managerCountersignatureExposition: unsavedValues
+        ? unsavedValues.managerCountersignatureExposition
+        : savedExposition,
+      telephone: unsavedValues ? unsavedValues.telephone : savedTelephone,
     },
   }
 
@@ -72,6 +76,7 @@ async function post(req: Request, res: Response, _: NextFunction) {
 
   if (errors.length > 0) {
     req.session.errors = errors
+    req.session.unsavedValues = { managerCountersignatureExposition, telephone }
     return res.redirect(303, req.originalUrl)
   }
   await updateRecommendation({
@@ -109,7 +114,10 @@ async function post(req: Request, res: Response, _: NextFunction) {
     flags,
   )
 
-  return res.redirect(303, nextPageLinkUrl({ nextPageId: 'countersign-confirmation', urlInfo }))
+  return res.redirect(
+    303,
+    nextPageLinkUrl({ nextPageId: 'countersign-confirmation', urlInfo: { ...urlInfo, fromPageId: undefined } }),
+  )
 }
 
 export default { get, post }
