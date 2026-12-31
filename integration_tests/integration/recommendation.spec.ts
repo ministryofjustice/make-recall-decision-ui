@@ -1909,7 +1909,15 @@ context('Make a recommendation', () => {
     it('shows confirmation after countersigning from the task list in the new flow', () => {
       cy.task('getRecommendation', {
         statusCode: 200,
-        response: recommendationMock,
+        response: {
+          ...recommendationMock,
+          recallType: {
+            selected: {
+              value: 'STANDARD',
+              details: null,
+            },
+          },
+        },
       })
       cy.task('getStatuses', {
         statusCode: 200,
