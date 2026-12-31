@@ -7,6 +7,25 @@ jest.mock('../../data/makeDecisionApiClient')
 jest.mock('../../monitoring/azureAppInsights')
 
 describe('get', () => {
+  it.each([
+    { enabled: true, expectedBackLinkUrl: '/recommendations/123/task-list' },
+    { enabled: false, expectedBackLinkUrl: undefined },
+  ])('sets the back link for newCounterSignatureFlow=$enabled', async ({ enabled, expectedBackLinkUrl }) => {
+    const res = mockRes({
+      locals: {
+        flags: { newCounterSignatureFlow: enabled },
+        recommendation: {},
+        urlInfo: { basePath: '/recommendations/123/' },
+        user: { username: 'Dave' },
+      },
+    })
+
+    await spoTaskListConsiderRecallController.get(mockReq(), res, mockNext())
+
+    expect(res.locals.backLinkUrl).toEqual(expectedBackLinkUrl)
+    expect(res.render).toHaveBeenCalledWith('pages/recommendations/spoTaskListConsiderRecall')
+  })
+
   it('load with no data', async () => {
     const res = mockRes({
       locals: {

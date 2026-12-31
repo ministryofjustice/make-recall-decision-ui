@@ -2,12 +2,14 @@ import { NextFunction, Request, Response } from 'express'
 import { hasData } from '../../utils/utils'
 import { appInsightsEvent } from '../../monitoring/azureAppInsights'
 import EVENTS from '../../utils/constants'
+import { sharedPaths } from '../../routes/paths/shared.paths'
 
 async function get(req: Request, res: Response, next: NextFunction) {
   const { recommendationId } = req.params
   const {
     flags,
     recommendation,
+    urlInfo,
     user: { username, region },
   } = res.locals
 
@@ -17,7 +19,6 @@ async function get(req: Request, res: Response, next: NextFunction) {
 
   const allTasksCompleted =
     reviewPractitionersConcernsCompleted && reviewOffenderProfileCompleted && explainTheDecisionCompleted
-
   res.locals = {
     ...res.locals,
     crn: recommendation.crn,
@@ -25,6 +26,7 @@ async function get(req: Request, res: Response, next: NextFunction) {
     reviewOffenderProfileCompleted,
     explainTheDecisionCompleted,
     allTasksCompleted,
+    backLinkUrl: flags.newCounterSignatureFlow ? `${urlInfo.basePath}${sharedPaths.taskList}` : undefined,
     page: {
       id: 'spoTaskListConsiderRecall',
     },
